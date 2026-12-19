@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lx-base" content=".">
+  <meta name="lx-remote-mode" content="1">
+  <meta name="lx-default-api" content="">
+  <title>ورود — VortexX Pro</title>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="login-body">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="login-card">
+    <div class="login-brand">
+      <div class="brand-orb">VX</div>
+      <div>
+        <h1>VortexX Pro</h1>
+        <p>پنل مدیریت شبکه پرسرعت و اشتراک مشتریان</p>
+      </div>
+    </div>
+
+    <div id="login-error" class="alert alert-danger hidden"></div>
+
+    <form id="login-form" autocomplete="on">
+      <div class="field hidden" id="remote-url-field">
+        <label for="remote-url">آدرس سرور پنل (VPS HTTPS URL)</label>
+        <input id="remote-url" name="remoteUrl" class="input mono" type="url" placeholder="https://5.57.35.211:8000/SECRET_PATH" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="username">نام کاربری</label>
+        <input id="username" name="username" class="input mono" type="text" required autofocus autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">رمز عبور</label>
+        <input id="password" name="password" class="input mono" type="password" required autocomplete="current-password">
+      </div>
+      <button id="login-btn" type="submit" class="btn btn-glow" style="width:100%; padding:12px;">
+        ورود به پنل مدیریت
+      </button>
+    </form>
+    <div class="credit-badge" style="margin-top:20px;">ساخته شده توسط <strong>MrYousefian</strong></div>
+  </main>
+
+  <script src="./js/login.js"></script>
+</body>
+</html>

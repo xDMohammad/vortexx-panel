@@ -1,0 +1,19 @@
+# Keep Windows batch & PowerShell scripts strictly CRLF so GitHub never breaks cmd.exe!
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Source & web files LF
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+
+# Binary assets
+*.exe binary
+*.dat binary
+*.ttf binary
+*.ico binary
+*.png binary

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="vx-sub-id" content="__SUB_ID__">
+  <meta name="vx-sub-prefix" content="__SUB_PREFIX__">
+  <title>وضعیت اشتراک — __BRAND_NAME__</title>
+  <link rel="stylesheet" href="/sub-assets/css/app.css">
+</head>
+<body class="sub-body">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="sub-container">
+    <header class="sub-hero glass-card">
+      <div class="sub-hero-top">
+        <div class="sub-brand">
+          <div class="brand-orb">VX</div>
+          <div>
+            <h1 id="sub-brand-name">__BRAND_NAME__</h1>
+            <p>پرتال اختصاصی وضعیت اشتراک و اتصال سریع</p>
+          </div>
+        </div>
+        <span id="sub-status-badge" class="badge badge-ok">در حال بارگذاری...</span>
+      </div>
+
+      <div class="sub-customer-row">
+        <div>
+          <div class="kpi-label">مشترک گرامی</div>
+          <div id="sub-customer-name" class="sub-customer-name">—</div>
+        </div>
+        <button id="sub-copy-url" class="btn btn-glow">کپی لینک اشتراک</button>
+      </div>
+    </header>
+
+    <section class="sub-stats-grid">
+      <!-- Circular Usage Gauge -->
+      <div class="glass-card sub-gauge-card">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="50%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="60" cy="60" r="50"/>
+            <circle id="gauge-ring" class="gauge-fill" cx="60" cy="60" r="50" stroke="url(#gaugeGrad)"/>
+          </svg>
+          <div class="gauge-center">
+            <div id="sub-pct" class="gauge-pct">0%</div>
+            <div class="gauge-lbl">مصرف شده</div>
+          </div>
+        </div>
+        <div class="sub-gauge-meta">
+          <div class="stat-pill"><span>مصرف‌شده</span><strong id="sub-used" class="mono">—</strong></div>
+          <div class="stat-pill"><span>باقی‌مانده</span><strong id="sub-remaining" class="mono">—</strong></div>
+          <div class="stat-pill"><span>حجم کل</span><strong id="sub-total" class="mono">—</strong></div>
+        </div>
+      </div>
+
+      <!-- Expiry & Quick Connect -->
+      <div class="glass-card sub-info-card">
+        <div class="sub-info-block">
+          <div class="kpi-label">اعتبار، تاریخ انقضا و تعداد کاربر مجاز</div>
+          <div id="sub-days-big" class="sub-days-big">—</div>
+          <div id="sub-exp-date" class="card-sub">—</div>
+          <div style="margin-top:8px;">
+            <span id="sub-limit-badge" class="badge badge-info">تعداد کاربر مجاز: —</span>
+          </div>
+        </div>
+
+        <div class="sub-info-block" style="margin-top:16px;">
+          <div class="kpi-label">افزودن خودکار به اپلیکیشن</div>
+          <div class="sub-app-grid">
+            <a id="btn-app-v2rayng" class="btn btn-sm btn-primary" href="#">v2rayNG</a>
+            <a id="btn-app-hiddify" class="btn btn-sm btn-sapphire" href="#">Hiddify</a>
+            <a id="btn-app-streisand" class="btn btn-sm btn-violet" href="#">Streisand</a>
+          </div>
+        </div>
+
+        <div class="sub-qr-row">
+          <div id="sub-qr" class="qr-box" style="margin:0; padding:12px;"></div>
+          <div class="card-sub">برای اتصال روی گوشی دوم، این QR کد را با برنامه V2Ray اسکن کنید.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Individual Configs -->
+    <section class="glass-card" style="margin-top:18px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">کانفیگ‌های فعال اشتراک شما</div>
+          <div class="card-sub">می‌توانید هر کانفیگ را به‌صورت جداگانه هم کپی کنید</div>
+        </div>
+      </div>
+      <div id="sub-configs-list" class="sub-config-list"></div>
+    </section>
+
+    <div class="credit-badge" style="margin-top:18px;">ساخته شده توسط <strong>MrYousefian</strong></div>
+  </main>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/sub-assets/js/qrcode.min.js"></script>
+  <script src="/sub-assets/js/sub.js"></script>
+</body>
+</html>

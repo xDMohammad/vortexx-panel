@@ -1,0 +1,32 @@
+# =====================================================================
+# VortexX Pro (lantern-xray-panel) — GitHub Safety Ignore Rules
+# Protects customer databases, SSL private keys, backups, and launchers
+# =====================================================================
+
+# Customer data, SQLite databases, SSL private keys & runtime configs
+data/
+instances/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.crt
+*.log
+
+# Generated per-instance Windows launchers (keep root start/menu/new-panel/update.bat)
+start-*.bat
+menu-*.bat
+
+# Environment & local secrets
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Note: bin/ binaries (xray.exe, lantern.exe, geoip.dat, geosite.dat) are kept tracked
+# so VPS deployments work immediately offline. If you prefer a smaller repo, uncomment:
+# bin/*.exe
+# bin/*.dat

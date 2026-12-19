@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lx-base" content="__BASE_PATH__">
+  <meta name="lx-csrf" content="__CSRF_TOKEN__">
+  <title>__BRAND_NAME__ — پنل مدیریت هوشمند</title>
+  <link rel="stylesheet" href="__BASE_PATH__/css/app.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-orb">VX</div>
+        <div>
+          <div class="title" id="sidebar-brand-title">__BRAND_NAME__</div>
+          <div class="sub">پنل حرفه‌ای مدیریت اشتراک</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="منوی اصلی">
+        <button class="nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          داشبورد و مانیتورینگ
+        </button>
+        <button class="nav-item" data-nav="clients">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          کاربران و گروه‌ها
+        </button>
+        <button class="nav-item" data-nav="inbounds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          ورودی‌ها و پروتکل‌ها
+        </button>
+        <button class="nav-item" data-nav="accounting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          حسابداری و فیش‌ها
+          <span id="nav-pending-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span id="nav-settings-label">تنظیمات پنل</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span id="sidebar-username">admin</span>
+          <button id="theme-toggle" class="btn btn-xs btn-ghost">تم روشن / تاریک</button>
+        </div>
+        <button id="logout-btn" class="btn btn-sm btn-danger" style="width:100%;">خروج از حساب</button>
+        <div class="credit-badge">ساخته شده توسط <strong>MrYousefian</strong></div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Live Bar -->
+      <header class="pipeline-strip">
+        <div class="pipeline-flow">
+          <button id="mobile-menu-btn" class="btn btn-sm mobile-menu-btn">منو</button>
+          <span class="pipe-node">
+            <span class="dot" id="pipe-service-dot"></span>
+            <span id="pipe-service-text">سرویس شبکه فعال</span>
+          </span>
+          <span class="pipe-node">
+            <span class="dot up"></span>
+            <span id="pipe-online-text">۰ کاربر آنلاین</span>
+          </span>
+        </div>
+        <div class="pipeline-actions">
+          <button id="quick-add-client" class="btn btn-sm btn-glow">+ افزودن مشتری</button>
+          <button id="quick-bulk-clients" class="btn btn-sm btn-violet">+ ساخت گروهی</button>
+          <button id="refresh-dashboard" class="btn btn-sm">بروزرسانی</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="view">
+          <div id="missing-binaries-alert" class="alert alert-warn hidden"></div>
+
+          <!-- Rich Hero Banner with Live Speed Sparkline -->
+          <div class="hero-banner">
+            <div>
+              <div class="hero-title" id="hero-brand-heading">مرکز کنترل VortexX Pro</div>
+              <div class="hero-sub">مدیریت هوشمند اشتراک‌ها، کنترل دقیق تعداد کاربر هم‌زمان و پایش لحظه‌ای ترافیک</div>
+              <div class="hero-badges">
+                <span class="badge badge-ok" id="hero-status-pill">وضعیت شبکه: فعال</span>
+                <span class="badge badge-warn" id="hero-turbo-pill">⚡ CrimsonX: در حال بررسی...</span>
+                <span class="badge badge-info" id="hero-online-pill">آنلاین الان: ۰ نفر</span>
+                <span class="badge badge-violet" id="hero-blocked-pill">مسدودی محدودیت کاربر: ۰</span>
+              </div>
+            </div>
+            <div class="spark-card">
+              <div class="spark-head">
+                <span class="kpi-label">سرعت زنده سرور</span>
+                <span id="live-speed-text" class="spark-speed mono">0 KB/s</span>
+              </div>
+              <svg id="spark-svg" class="spark-svg" viewBox="0 0 260 64" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <path id="spark-area" d="M0 64 L260 64 Z" fill="url(#sparkFill)"/>
+                <polyline id="spark-line" points="0,62 260,62" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 4 Luminous KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-emerald">
+              <div class="kpi-top">
+                <span class="kpi-label">مشتریان فعال</span>
+                <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              </div>
+              <div class="kpi-value" id="kpi-clients">۰</div>
+              <div class="kpi-sub" id="kpi-clients-sub">—</div>
+            </div>
+            <div class="kpi-card kpi-sapphire">
+              <div class="kpi-top">
+                <span class="kpi-label">مجموع ترافیک مصرفی</span>
+                <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              </div>
+              <div class="kpi-value mono" id="kpi-traffic">0 B</div>
+              <div class="kpi-sub" id="kpi-traffic-sub">—</div>
+            </div>
+            <div class="kpi-card kpi-violet">
+              <div class="kpi-top">
+                <span class="kpi-label">وضعیت گواهی SSL</span>
+                <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              </div>
+              <div class="kpi-value" id="kpi-ssl">—</div>
+              <div class="kpi-sub" id="kpi-ssl-sub">—</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+              <div class="kpi-top">
+                <span class="kpi-label">رم و آپتایم سرور</span>
+                <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              </div>
+              <div class="kpi-value mono" id="kpi-mem">—</div>
+              <div class="kpi-sub" id="kpi-uptime">—</div>
+            </div>
+          </div>
+
+          <!-- Live Online Users + IP Limit Enforcement -->
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">کاربران آنلاین هم‌اکنون</div>
+                  <div class="card-sub">نمایش لحظه‌ای متصلین و رعایت محدودیت تعداد کاربر</div>
+                </div>
+                <span class="badge badge-ok" id="online-count-badge">۰ آنلاین</span>
+              </div>
+              <div id="dash-online-list" class="mini-list"></div>
+              <div id="dash-blocked-wrap" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <div class="card-head" style="margin-bottom:8px;">
+                  <span class="badge badge-danger">IPهای مسدودشده (نقض تعداد کاربر)</span>
+                  <button id="btn-unblock-all" class="btn btn-xs">آزادسازی همه</button>
+                </div>
+                <div id="dash-blocked-list" class="mini-list"></div>
+              </div>
+            </div>
+
+            <!-- Expiring Soon + Quick Renew -->
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">اشتراک‌های در حال انقضا (تا ۳ روز آینده)</div>
+                  <div class="card-sub">تمدید سریع مشتری فقط با یک کلیک</div>
+                </div>
+              </div>
+              <div id="dash-expiring-list" class="mini-list"></div>
+            </div>
+          </div>
+
+          <!-- Top Consumers + Panel URL -->
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">پرمصرف‌ترین کاربران</div>
+                  <div class="card-sub">۵ مشتری با بیشترین مصرف ترافیک</div>
+                </div>
+              </div>
+              <div id="dash-top-list" class="mini-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">آدرس امن دسترسی به پنل</div>
+                  <div class="card-sub">مسیر مخفی اختصاصی مدیر (هر مسیر دیگر 404 برمی‌گرداند)</div>
+                </div>
+                <button id="copy-panel-url" class="btn btn-sm btn-violet">کپی آدرس</button>
+              </div>
+              <div class="code-box" id="dash-panel-url">—</div>
+              <div class="actions-cell" style="margin-top:14px;">
+                <button class="btn btn-xs btn-primary" data-engine-act="core-reload">بارگذاری مجدد هسته</button>
+                <button class="btn btn-xs btn-sapphire" data-engine-act="pool-rotate">بهینه‌سازی مسیر شبکه</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CLIENTS & GROUPS (Sub-branches) -->
+        <section id="view-clients" class="view hidden">
+          <div class="page-header">
+            <div>
+              <h2>کاربران، گروه‌ها (زیرشاخه‌ها) و لینک ساب</h2>
+              <p>ساخت زیرشاخه/گروه برای دسته‌بندی کاربران و ربات تلگرام، افزودن تکی یا گروهی اشتراک و کنترل سقف کاربر</p>
+            </div>
+            <div class="actions-cell">
+              <button id="btn-new-group" class="btn btn-sapphire">+ ساخت گروه / زیرشاخه</button>
+              <button id="btn-bulk-clients" class="btn btn-violet">+ ساخت گروهی</button>
+              <button id="btn-new-client" class="btn btn-glow">+ افزودن مشتری جدید</button>
+            </div>
+          </div>
+
+          <!-- Groups / Sub-branches Strip -->
+          <div class="glass-card" style="margin-bottom:16px; padding:14px 18px;">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div>
+                <div class="card-title">گروه‌ها و زیرشاخه‌ها (متصل به منوی خرید ربات تلگرام)</div>
+                <div class="card-sub">روی هر گروه کلیک کنید تا کاربران آن زیرشاخه فیلتر شوند یا مستقیم در همان گروه کاربر جدید اضافه کنید</div>
+              </div>
+              <button id="btn-add-in-active-group" class="btn btn-xs btn-primary hidden">+ افزودن دستی کاربر به این گروه</button>
+            </div>
+            <div id="groups-strip" class="group-strip"></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="toolbar">
+              <input id="client-search" class="input search-box" type="search" placeholder="جستجو بر اساس نام مشتری، گروه، یوزرنیم تلگرام یا یادداشت...">
+              <div class="chip-row" id="client-filters" style="margin-top:0;">
+                <button class="chip active" data-filter="all">همه</button>
+                <button class="chip" data-filter="active">فعال</button>
+                <button class="chip" data-filter="expired">منقضی</button>
+                <button class="chip" data-filter="depleted">اتمام حجم</button>
+                <button class="chip" data-filter="disabled">غیرفعال</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام مشتری / گروه</th>
+                    <th>پروتکل</th>
+                    <th>تعداد کاربر</th>
+                    <th>حجم مصرفی</th>
+                    <th>تاریخ انقضا</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INBOUNDS -->
+        <section id="view-inbounds" class="view hidden">
+          <div class="page-header">
+            <div>
+              <h2>ورودی‌ها و پروتکل‌ها (Inbounds)</h2>
+              <p>تغییر پروتکل (VLESS، Trojan، VMess، Shadowsocks) و انتقال (TCP، WS، gRPC، XHTTP)</p>
+            </div>
+            <button id="btn-new-inbound" class="btn btn-glow">+ افزودن ورودی جدید</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>عنوان</th>
+                    <th>پروتکل</th>
+                    <th>پورت</th>
+                    <th>انتقال / امنیت</th>
+                    <th>کاربران</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="inbounds-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ACCOUNTING & RECEIPTS -->
+        <section id="view-accounting" class="view hidden">
+          <div class="page-header">
+            <div>
+              <h2>حسابداری، فروش و مدیریت فیش‌های واریزی</h2>
+              <p>تایید آنی فیش‌های ربات تلگرام (ساخت و ارسال خودکار لینک ساب)، گزارش سود و زیان ریالی و دفتر کل تراکنش‌ها</p>
+            </div>
+            <div class="actions-cell">
+              <a id="btn-export-csv" class="btn btn-sapphire" href="#">خروجی اکسل (CSV)</a>
+              <button id="btn-new-acc-entry" class="btn btn-glow">+ ثبت درآمد / هزینه دستی</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-emerald">
+              <div class="kpi-top"><span class="kpi-label">کل درآمد تایید شده</span></div>
+              <div class="kpi-value mono" id="acc-kpi-income">0 ریال</div>
+              <div class="kpi-sub" id="acc-kpi-income-sub">—</div>
+            </div>
+            <div class="kpi-card kpi-sapphire">
+              <div class="kpi-top"><span class="kpi-label">درآمد امروز / این ماه</span></div>
+              <div class="kpi-value mono" id="acc-kpi-today">0 ریال</div>
+              <div class="kpi-sub" id="acc-kpi-month">—</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+              <div class="kpi-top"><span class="kpi-label">کل هزینه‌ها</span></div>
+              <div class="kpi-value mono" id="acc-kpi-expense">0 ریال</div>
+              <div class="kpi-sub" id="acc-kpi-orders">—</div>
+            </div>
+            <div class="kpi-card kpi-violet">
+              <div class="kpi-top"><span class="kpi-label">سود خالص</span></div>
+              <div class="kpi-value mono" id="acc-kpi-profit">0 ریال</div>
+              <div class="kpi-sub" id="acc-kpi-profit-sub">—</div>
+            </div>
+          </div>
+
+          <!-- Pending Receipts Queue -->
+          <div class="glass-card" style="margin-bottom:18px;">
+            <div class="card-head">
+              <div>
+                <div class="card-title">فیش‌های واریزی در انتظار تایید (ربات تلگرام)</div>
+                <div class="card-sub">با زدن «تایید»، اشتراک با یوزرنیم تلگرام مشتری ساخته شده، لینک ساب + آموزش خودکار ارسال و مبلغ در حسابداری ثبت می‌شود</div>
+              </div>
+              <button id="btn-refresh-acc" class="btn btn-xs">بروزرسانی لیست</button>
+            </div>
+            <div id="pending-orders-list" class="mini-list"></div>
+          </div>
+
+          <!-- Financial Ledger Table -->
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">دفتر کل حسابداری (تراکنش‌های ریالی)</div>
+                <div class="card-sub">تمامی فروش‌های خودکار ربات، تمدیدها، فروش‌های دستی و هزینه‌های سرور</div>
+              </div>
+              <div class="chip-row" id="acc-type-filters" style="margin-top:0;">
+                <button class="chip active" data-acc-filter="all">همه</button>
+                <button class="chip" data-acc-filter="income">درآمدها</button>
+                <button class="chip" data-acc-filter="expense">هزینه‌ها</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>تاریخ</th>
+                    <th>نوع</th>
+                    <th>عنوان / شرح</th>
+                    <th>مشتری تلگرام</th>
+                    <th>مبلغ (ریال / تومان)</th>
+                    <th>ثبت توسط</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SETTINGS (Categories: Optional Telegram Bot + CrimsonX Turbo + Admin Password) -->
+        <section id="view-settings" class="view hidden">
+          <div class="page-header">
+            <div>
+              <h2 id="settings-page-title">تنظیمات پنل</h2>
+              <p id="settings-page-sub">مدیریت موتور توربو فوق‌سریع (CrimsonX) و رمز عبور مدیریت</p>
+            </div>
+          </div>
+
+          <div class="seg-tabs" id="settings-cat-tabs">
+            <button type="button" id="scat-tab-telegram" class="seg-tab hidden" data-scat="telegram">ربات تلگرام و فروش خودکار</button>
+            <button type="button" class="seg-tab active" data-scat="turbo">⚡ موتور توربو فوق‌سریع (CrimsonX)</button>
+            <button type="button" class="seg-tab" data-scat="password">رمز عبور مدیریت</button>
+          </div>
+
+          <!-- Category A: Telegram Bot Setup (hidden unless tg_feature_enabled=1) -->
+          <div id="scat-telegram" class="hidden">
+            <div class="grid-2" style="margin-bottom:18px;">
+              <!-- Card 1: BotFather Token & Connection -->
+              <div class="glass-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">اتصال به بات تلگرام (BotFather)</div>
+                    <div class="card-sub">در سرورهای ایران به‌صورت خودکار از مسیر شبکه خروجی ضدتحریم پنل متصل می‌شود</div>
+                  </div>
+                  <span id="tg-status-badge" class="badge badge-muted">متوقف</span>
+                </div>
+
+                <div id="tg-status-alert" class="alert hidden"></div>
+
+                <form id="tg-token-form">
+                  <div class="field">
+                    <label for="tg-token">توکن BotFather</label>
+                    <input id="tg-token" class="input mono" type="text" placeholder="123456789:AAHxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                  </div>
+                  <div class="field">
+                    <label class="check-row">
+                      <input id="tg-use-proxy" type="checkbox" checked>
+                      <span>عبور خودکار از فیلترینگ تلگرام از طریق شبکه خروجی پنل (پیشنهادی برای VPS ایران)</span>
+                    </label>
+                  </div>
+                  <div class="field">
+                    <label class="check-row">
+                      <input id="tg-enabled" type="checkbox">
+                      <span>روشن و فعال بودن ربات تلگرام</span>
+                    </label>
+                  </div>
+                  <div class="actions-cell" style="margin-top:12px;">
+                    <button type="submit" id="tg-save-connect-btn" class="btn btn-glow">اتصال به بات تلگرام</button>
+                    <button type="button" id="tg-test-btn" class="btn btn-sapphire">تست اتصال</button>
+                    <button type="button" id="tg-stop-btn" class="btn btn-danger">قطع اتصال</button>
+                    <button type="button" id="tg-broadcast-btn" class="btn btn-violet">پیام همگانی</button>
+                  </div>
+                </form>
+
+                <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);" id="tg-runtime-meta">
+                  آیدی ربات: — | کاربران ربات: ۰ | فیش در انتظار: ۰
+                </div>
+                <div id="tg-bot-link-wrap" class="hidden" style="margin-top:8px;">
+                  <a id="tg-bot-open-link" class="btn btn-xs btn-primary" href="#" target="_blank" rel="noopener">باز کردن ربات در تلگرام</a>
+                </div>
+                <div id="tg-diag-box" class="code-box hidden" style="margin-top:10px; max-height:110px; font-size:11px; white-space:pre-wrap;"></div>
+              </div>
+
+              <!-- Card 2: Telegram Admins (by @username) -->
+              <div class="glass-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">ادمین‌های ربات تلگرام</div>
+                    <div class="card-sub">یوزرنیم تلگرام ادمین‌ها را اضافه کنید؛ با زدن /start منوی ادمین و فیش‌های واریزی برایشان باز می‌شود</div>
+                  </div>
+                </div>
+                <form id="tg-admin-form" style="margin-bottom:14px;">
+                  <div class="form-row">
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="tg-adm-user">یوزرنیم تلگرام (بدون یا با @)</label>
+                      <input id="tg-adm-user" class="input mono" type="text" placeholder="@mryousefian" required>
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="tg-adm-label">عنوان (اختیاری)</label>
+                      <input id="tg-adm-label" class="input" type="text" placeholder="مدیر فروش">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;">+ افزودن ادمین تلگرام</button>
+                </form>
+                <div id="tg-admins-list" class="mini-list"></div>
+              </div>
+            </div>
+
+            <!-- Card 3: Payment Card, Price per GB (Rial), Support & Messages -->
+            <div class="glass-card" style="margin-bottom:18px;">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">تنظیمات کارت‌به‌کارت، تعرفه ریالی هر گیگ و متن‌های ربات</div>
+                  <div class="card-sub">شماره کارت و نام صاحب کارت هنگام خرید به مشتری نمایش داده می‌شود و قیمت پلن‌ها به ریال محاسبه می‌گردد</div>
+                </div>
+              </div>
+              <form id="tg-shop-form">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="tg-card-num">شماره کارت بانکی</label>
+                    <input id="tg-card-num" class="input mono" type="text" placeholder="6037-9918-xxxx-xxxx">
+                  </div>
+                  <div class="field">
+                    <label for="tg-card-holder">نام و نام خانوادگی صاحب کارت</label>
+                    <input id="tg-card-holder" class="input" type="text" placeholder="مثلاً علی یوسفیان">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="tg-price-gb">قیمت هر گیگابایت (به ریال) <span id="tg-price-gb-toman" class="badge badge-info" style="margin-right:6px;">—</span></label>
+                    <input id="tg-price-gb" class="input mono" type="number" min="0" step="1000" value="50000">
+                  </div>
+                  <div class="field">
+                    <label for="tg-support">آیدی پشتیبانی تلگرام</label>
+                    <input id="tg-support" class="input mono" type="text" placeholder="@support_id">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="tg-channel">لینک کانال اطلاع‌رسانی (اختیاری)</label>
+                  <input id="tg-channel" class="input mono" type="text" placeholder="https://t.me/yourchannel">
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="tg-welcome">پیام خوش‌آمدگویی (/start)</label>
+                    <textarea id="tg-welcome" class="textarea"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="tg-guide">متن آموزش اتصال (ارسال خودکار همراه لینک ساب پس از تایید فیش)</label>
+                    <textarea id="tg-guide" class="textarea"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-glow">ذخیره تنظیمات کارت، قیمت و متن‌های ربات</button>
+              </form>
+            </div>
+
+            <!-- Card 4: Bot Sales Plans (Configs with Group/Sub-branch & Price in Rials) -->
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">افزودن و مدیریت کانفیگ‌ها / پلن‌های فروش در ربات</div>
+                  <div class="card-sub">زیرشاخه (گروه)، ورودی، حجم، مدت و قیمت ریالی هر پلن را مشخص کنید تا به صورت دکمه‌ای در ربات نمایش داده شود</div>
+                </div>
+              </div>
+
+              <form id="tg-plan-form" style="margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="pl-name">نام کانفیگ / پلن فروش</label>
+                    <input id="pl-name" class="input" type="text" placeholder="مثلاً پلن اقتصادی ۳۰ گیگ" required>
+                  </div>
+                  <div class="field">
+                    <label for="pl-group">زیرشاخه (گروه کاربری در ربات)</label>
+                    <select id="pl-group" class="select"></select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="pl-inbound">ورودی / پروتکل متصل (Inbound)</label>
+                    <select id="pl-inbound" class="select" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="pl-desc">توضیح کوتاه پلن (اختیاری)</label>
+                    <input id="pl-desc" class="input" type="text" placeholder="مناسب وبگردی، یوتیوب و اینستاگرام">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="pl-gb">حجم (گیگابایت — ۰ نامحدود)</label>
+                    <input id="pl-gb" class="input mono" type="number" min="0" step="1" value="30" required>
+                  </div>
+                  <div class="field">
+                    <label for="pl-days">مدت اعتبار (روز)</label>
+                    <input id="pl-days" class="input mono" type="number" min="0" step="1" value="30" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="pl-limit-ip">سقف تعداد کاربر هم‌زمان</label>
+                    <input id="pl-limit-ip" class="input mono" type="number" min="0" max="50" value="1">
+                  </div>
+                  <div class="field">
+                    <label for="pl-price">قیمت به ریال <span id="pl-price-toman" class="badge badge-ok" style="margin-right:6px;">—</span></label>
+                    <div class="actions-cell">
+                      <input id="pl-price" class="input mono" type="number" min="0" step="1000" value="1500000" required>
+                      <button type="button" id="btn-calc-plan-price" class="btn btn-sm btn-sapphire" style="white-space:nowrap;">محاسبه با نرخ هر گیگ</button>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">+ افزودن پلن فروش به ربات</button>
+              </form>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>نام پلن</th>
+                      <th>زیرشاخه (گروه)</th>
+                      <th>حجم / مدت / کاربر</th>
+                      <th>قیمت (ریال)</th>
+                      <th>وضعیت</th>
+                      <th>عملیات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tg-plans-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category B: CrimsonX Ultra-Speed Turbo Engine -->
+          <div id="scat-turbo">
+            <div class="glass-card" style="max-width:740px;">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">⚡ موتور توربو فوق‌سریع (CrimsonX)</div>
+                  <div class="card-sub">اتصال هم‌زمان به پروکسی پرسرعت CrimsonX (پورت 10919) و افزودن کانفیگ اختصاصی فوق‌سریع در ابتدای لینک ساب تمام مشتریان</div>
+                </div>
+                <span id="turbo-status-badge" class="badge badge-muted">غیرفعال</span>
+              </div>
+
+              <div id="turbo-alert" class="alert hidden"></div>
+
+              <div class="grid-2" style="margin-bottom:14px; gap:10px;">
+                <div class="code-box" style="padding:10px 12px;">
+                  <div style="font-size:11px; color:var(--text-muted);">لوکیشن و IP خروجی توربو</div>
+                  <div id="turbo-exit-meta" style="font-weight:700; margin-top:4px;">—</div>
+                </div>
+                <div class="code-box" style="padding:10px 12px;">
+                  <div style="font-size:11px; color:var(--text-muted);">پینگ و سرعت زنده دانلود</div>
+                  <div id="turbo-speed-meta" class="mono" style="font-weight:700; margin-top:4px;">—</div>
+                </div>
+              </div>
+
+              <form id="turbo-form">
+                <div class="field">
+                  <label class="check-row">
+                    <input id="turbo-enabled" type="checkbox">
+                    <span>فعال‌سازی مسیر توربو فوق‌سریع در هسته Xray و افزودن کانفیگ ⚡ توربو به لینک ساب همه مشتریان</span>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="turbo-host">آدرس پروکسی CrimsonX</label>
+                    <input id="turbo-host" class="input mono" type="text" value="127.0.0.1" required>
+                  </div>
+                  <div class="field">
+                    <label for="turbo-port">پورت SOCKS5/Mixed (پیش‌فرض CrimsonX: 10919)</label>
+                    <input id="turbo-port" class="input mono" type="number" min="1" max="65535" value="10919" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="turbo-label">عنوان کانفیگ توربو در ساب مشتری</label>
+                    <input id="turbo-label" class="input" type="text" value="CrimsonX توربو" required>
+                  </div>
+                  <div class="field">
+                    <label for="turbo-exe">مسیر CrimsonX.exe (اختیاری — شناسایی خودکار)</label>
+                    <input id="turbo-exe" class="input mono" type="text" placeholder="bin/crimsonx/CrimsonX.exe">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="check-row">
+                    <input id="turbo-autostart" type="checkbox">
+                    <span>اجرای خودکار CrimsonX.exe هم‌زمان با روشن شدن پنل (در صورت نصب روی سرور ویندوز)</span>
+                  </label>
+                </div>
+                <div class="actions-cell" style="margin-top:12px;">
+                  <button type="submit" id="btn-turbo-save" class="btn btn-glow">ذخیره و فعال‌سازی در ساب</button>
+                  <button type="button" id="btn-turbo-test" class="btn btn-sapphire">تست سرعت و پینگ زنده (2MB)</button>
+                  <button type="button" id="btn-turbo-launch" class="btn btn-violet">اجرای CrimsonX.exe</button>
+                </div>
+              </form>
+              <div id="turbo-detected-hint" style="margin-top:12px; font-size:12px; color:var(--text-muted);">—</div>
+            </div>
+          </div>
+
+          <!-- Category C: Admin Password Change -->
+          <div id="scat-password" class="hidden">
+            <div class="glass-card" style="max-width:520px;">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">تغییر رمز عبور</div>
+                  <div class="card-sub">پس از تغییر رمز عبور، تمام نشست‌های قبلی بسته شده و باید دوباره وارد شوید</div>
+                </div>
+              </div>
+
+              <div id="pass-result-box" class="alert hidden"></div>
+
+              <form id="password-form">
+                <div class="field">
+                  <label for="pw-user">نام کاربری</label>
+                  <input id="pw-user" class="input mono" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="pw-current">رمز عبور فعلی</label>
+                  <input id="pw-current" class="input mono" type="password" placeholder="رمز عبور فعلی را وارد کنید" required>
+                </div>
+                <div class="field">
+                  <label for="pw-new">رمز عبور جدید (حداقل ۶ کاراکتر)</label>
+                  <input id="pw-new" class="input mono" type="password" placeholder="رمز عبور جدید" minlength="6" required>
+                </div>
+                <div class="field">
+                  <label for="pw-confirm">تکرار رمز عبور جدید</label>
+                  <input id="pw-confirm" class="input mono" type="password" placeholder="تکرار رمز عبور جدید" minlength="6" required>
+                </div>
+                <button id="pw-submit-btn" type="submit" class="btn btn-glow" style="width:100%; padding:11px;">
+                  ذخیره رمز عبور جدید
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Client -->
+  <div id="modal-client" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-client-title">افزودن مشتری جدید</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-client">بستن</button>
+      </div>
+      <form id="client-form">
+        <input type="hidden" id="cl-id">
+        <div class="form-row">
+          <div class="field">
+            <label for="cl-name">نام مشتری</label>
+            <input id="cl-name" class="input" type="text" placeholder="مثلاً علی احمدی" required>
+          </div>
+          <div class="field">
+            <label for="cl-inbound">ورودی / پروتکل</label>
+            <select id="cl-inbound" class="select" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cl-group">گروه / زیرشاخه (اختیاری)</label>
+          <select id="cl-group" class="select"></select>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cl-gb">حجم کل (گیگابایت — ۰ یعنی نامحدود)</label>
+            <input id="cl-gb" class="input mono" type="number" min="0" step="0.5" value="30">
+            <div class="chip-row" data-preset-target="cl-gb">
+              <button type="button" class="chip" data-val="0">نامحدود</button>
+              <button type="button" class="chip" data-val="10">10 GB</button>
+              <button type="button" class="chip" data-val="30">30 GB</button>
+              <button type="button" class="chip" data-val="50">50 GB</button>
+              <button type="button" class="chip" data-val="100">100 GB</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cl-days">مدت اعتبار (روز از امروز — ۰ یعنی نامحدود)</label>
+            <input id="cl-days" class="input mono" type="number" min="0" step="1" value="30">
+            <div class="chip-row" data-preset-target="cl-days">
+              <button type="button" class="chip" data-val="0">نامحدود</button>
+              <button type="button" class="chip" data-val="7">۷ روز</button>
+              <button type="button" class="chip" data-val="30">۳۰ روز</button>
+              <button type="button" class="chip" data-val="90">۹۰ روز</button>
+              <button type="button" class="chip" data-val="180">۱۸۰ روز</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cl-limit-ip">تعداد کاربر هم‌زمان (مثلاً ۱ یعنی نفر دوم کار نکند — ۰ نامحدود)</label>
+            <input id="cl-limit-ip" class="input mono" type="number" min="0" max="50" step="1" value="1">
+            <div class="chip-row" data-preset-target="cl-limit-ip">
+              <button type="button" class="chip" data-val="0">نامحدود</button>
+              <button type="button" class="chip" data-val="1">۱ کاربر</button>
+              <button type="button" class="chip" data-val="2">۲ کاربر</button>
+              <button type="button" class="chip" data-val="3">۳ کاربر</button>
+              <button type="button" class="chip" data-val="5">۵ کاربر</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cl-note">یادداشت (اختیاری)</label>
+            <input id="cl-note" class="input" type="text" placeholder="مثلاً اشتراک ماهانه تک‌کاربره">
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-client">انصراف</button>
+          <button type="submit" class="btn btn-glow">ذخیره و ساخت لینک ساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Bulk Client Generator -->
+  <div id="modal-bulk" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ساخت گروهی اشتراک (Bulk Generator)</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-bulk">بستن</button>
+      </div>
+      <form id="bulk-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="bk-prefix">پیشوند نام اشتراک‌ها</label>
+            <input id="bk-prefix" class="input" type="text" value="VIP" required>
+          </div>
+          <div class="field">
+            <label for="bk-count">تعداد اشتراک (۱ تا ۵۰)</label>
+            <input id="bk-count" class="input mono" type="number" min="1" max="50" value="5" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="bk-inbound">ورودی / پروتکل</label>
+            <select id="bk-inbound" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="bk-group">گروه / زیرشاخه (اختیاری)</label>
+            <select id="bk-group" class="select"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="bk-gb">حجم هر اشتراک (GB)</label>
+            <input id="bk-gb" class="input mono" type="number" min="0" step="0.5" value="30">
+          </div>
+          <div class="field">
+            <label for="bk-days">مدت اعتبار (روز)</label>
+            <input id="bk-days" class="input mono" type="number" min="0" value="30">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bk-limit-ip">تعداد کاربر هم‌زمان برای هر اشتراک</label>
+          <input id="bk-limit-ip" class="input mono" type="number" min="0" max="50" value="1">
+        </div>
+
+        <div id="bulk-result-wrap" class="hidden" style="margin-top:12px;">
+          <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:6px;">لینک‌های اشتراک ساخته‌شده:</label>
+          <div id="bulk-result-box" class="code-box" style="max-height:170px; white-space:pre;"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" id="btn-copy-bulk" class="btn btn-sapphire hidden">کپی همه لینک‌ها</button>
+          <button type="button" class="btn" data-close-modal="modal-bulk">بستن</button>
+          <button type="submit" class="btn btn-glow">ساخت اشتراک‌ها</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Share Config, Subscription Portal & QR Code -->
+  <div id="modal-share" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="share-title">تحویل اشتراک به مشتری</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-share">بستن</button>
+      </div>
+      <div id="share-meta" class="card-sub" style="margin-bottom:8px;">—</div>
+      <div id="share-qr" class="qr-box"></div>
+
+      <div class="field">
+        <label>لینک اشتراک هوشمند (شامل تمام لوکیشن‌های مجزا + صفحه نمایش حجم و انقضا)</label>
+        <div id="share-sub" class="code-box"></div>
+      </div>
+
+      <div class="field">
+        <label>کانفیگ‌های اختصاصی به تفکیک لوکیشن (هر کانفیگ فقط روی یک لوکیشن ثابت)</label>
+        <div id="share-locations" class="mini-list" style="max-height:190px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="modal-foot">
+        <a id="btn-open-sub-page" class="btn btn-violet" href="#" target="_blank" rel="noopener">صفحه مشتری</a>
+        <button type="button" class="btn btn-sapphire" id="btn-copy-msg">کپی پیام آماده تلگرام</button>
+        <button type="button" class="btn btn-glow" id="btn-copy-sub">کپی لینک ساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Inbound -->
+  <div id="modal-inbound" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-inbound-title">افزودن ورودی جدید</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-inbound">بستن</button>
+      </div>
+      <form id="inbound-form">
+        <input type="hidden" id="ib-id">
+        <div class="form-row">
+          <div class="field">
+            <label for="ib-remark">نام ورودی</label>
+            <input id="ib-remark" class="input" type="text" placeholder="مثلاً VLESS-Reality-443" required>
+          </div>
+          <div class="field">
+            <label for="ib-port">پورت (Port)</label>
+            <input id="ib-port" class="input mono" type="number" min="1" max="65535" value="443" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ib-protocol">پروتکل</label>
+            <select id="ib-protocol" class="select">
+              <option value="vless">VLESS (پیشنهادی — پرسرعت‌ترین)</option>
+              <option value="trojan">Trojan</option>
+              <option value="vmess">VMess</option>
+              <option value="shadowsocks">Shadowsocks 2022</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ib-network">شبکه انتقال (Transport)</label>
+            <select id="ib-network" class="select">
+              <option value="tcp">TCP (کمترین تاخیر)</option>
+              <option value="ws">WebSocket (WS)</option>
+              <option value="grpc">gRPC</option>
+              <option value="xhttp">XHTTP (جدیدترین)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ib-security">امنیت (Security)</label>
+            <select id="ib-security" class="select">
+              <option value="tls">TLS (گواهی SSL پنل)</option>
+              <option value="reality">REALITY (بدون نیاز به دامنه/SSL)</option>
+              <option value="none">None (بدون TLS)</option>
+            </select>
+          </div>
+          <div class="field" id="ib-path-wrap">
+            <label for="ib-path">مسیر WS / XHTTP یا نام سرویس gRPC</label>
+            <input id="ib-path" class="input mono" type="text" placeholder="/ws">
+          </div>
+        </div>
+
+        <div id="ib-tls-fields" class="field hidden">
+          <label for="ib-sni">SNI (اختیاری — برای IP خالی بگذارید)</label>
+          <input id="ib-sni" class="input mono" type="text" placeholder="panel.example.com">
+        </div>
+
+        <div id="ib-reality-fields" class="hidden">
+          <div class="form-row">
+            <div class="field">
+              <label for="ib-r-dest">Dest (تارگت Reality)</label>
+              <input id="ib-r-dest" class="input mono" type="text" value="www.microsoft.com:443">
+            </div>
+            <div class="field">
+              <label for="ib-r-sni">ServerName (SNI)</label>
+              <input id="ib-r-sni" class="input mono" type="text" value="www.microsoft.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>کلیدهای X25519 و ShortID</label>
+            <div class="actions-cell">
+              <input id="ib-r-pub" class="input mono" type="text" placeholder="Public Key" readonly>
+              <button type="button" id="btn-gen-reality" class="btn btn-sm">تولید کلید جدید</button>
+            </div>
+            <input type="hidden" id="ib-r-priv">
+            <input type="hidden" id="ib-r-sid">
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-inbound">انصراف</button>
+          <button type="submit" class="btn btn-glow">ذخیره و اعمال در هسته</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Group (Sub-branch) -->
+  <div id="modal-group" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ساخت گروه / زیرشاخه جدید</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-group">بستن</button>
+      </div>
+      <form id="group-form">
+        <div class="field">
+          <label for="grp-name">نام گروه / زیرشاخه</label>
+          <input id="grp-name" class="input" type="text" placeholder="مثلاً سرویس VIP، ایرانسل، مشتریان ربات..." required>
+        </div>
+        <div class="field">
+          <label for="grp-desc">توضیحات (اختیاری — در منوی ربات نمایش داده می‌شود)</label>
+          <input id="grp-desc" class="input" type="text" placeholder="پینگ پایین مناسب گیم و استریم">
+        </div>
+        <div class="field">
+          <label for="grp-inbound">ورودی پیش‌فرض این گروه (اختیاری)</label>
+          <select id="grp-inbound" class="select"></select>
+        </div>
+        <div class="field">
+          <label class="check-row">
+            <input id="grp-show-bot" type="checkbox" checked>
+            <span>نمایش این زیرشاخه در منوی خرید ربات تلگرام</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-group">انصراف</button>
+          <button type="submit" class="btn btn-glow">ساخت گروه</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Manual Accounting Entry -->
+  <div id="modal-acc" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ثبت تراکنش دستی در حسابداری</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal="modal-acc">بستن</button>
+      </div>
+      <form id="acc-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="acc-type">نوع تراکنش</label>
+            <select id="acc-type" class="select">
+              <option value="income">درآمد (فروش دستی / واریزی)</option>
+              <option value="expense">هزینه (سرور / تبلیغات / متفرقه)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="acc-amount">مبلغ به ریال</label>
+            <input id="acc-amount" class="input mono" type="number" min="1000" step="1000" placeholder="1500000" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="acc-title">عنوان / شرح تراکنش</label>
+          <input id="acc-title" class="input" type="text" placeholder="مثلاً فروش دستی اشتراک ۵۰ گیگ یا خرید VPS آلمان" required>
+        </div>
+        <div class="field">
+          <label for="acc-note">یادداشت (اختیاری)</label>
+          <input id="acc-note" class="input" type="text" placeholder="شماره پیگیری یا نام مشتری">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-acc">انصراف</button>
+          <button type="submit" class="btn btn-glow">ثبت در دفتر کل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="__BASE_PATH__/js/qrcode.min.js"></script>
+  <script src="__BASE_PATH__/js/app.js"></script>
+</body>
+</html>

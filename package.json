@@ -1,0 +1,17 @@
+{
+  "name": "lantern-xray-panel",
+  "version": "1.0.0",
+  "description": "LanternX Panel — Windows Xray + Lantern VPN management panel with native Let's Encrypt IP/Domain SSL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "setup": "node index.js --setup",
+    "menu": "node index.js --menu",
+    "update": "node index.js --update",
+    "test": "node tests/run.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {}
+}

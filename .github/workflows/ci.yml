@@ -1,0 +1,37 @@
+name: VortexX Pro CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run syntax check on all JS files
+        shell: pwsh
+        run: |
+          $files = @('index.js') + (Get-ChildItem src/*.js, public/js/*.js | ForEach-Object { $_.FullName })
+          foreach ($f in $files) {
+            node --check $f
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run full verification test suite (when bin/xray.exe is bundled)
+        shell: pwsh
+        run: |
+          if (Test-Path "bin/xray.exe") {
+            npm test
+          } else {
+            Write-Host "bin/xray.exe not bundled in repo; skipping live xray binary test."
+          }
