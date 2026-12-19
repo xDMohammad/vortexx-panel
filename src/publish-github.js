@@ -13,6 +13,7 @@
  */
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const https = require('node:https');
 const readline = require('node:readline/promises');
@@ -194,17 +195,83 @@ function addAllowedOriginsToLocalDb(origins = []) {
   }
 }
 
-function runGit(args, { extraHeader = null, inherit = true } = {}) {
-  const fullArgs = [];
-  if (extraHeader) {
-    fullArgs.push('-c', `http.https://github.com/.extraheader=${extraHeader}`);
+async function ensureGitHubRepoExists({ owner, repo, token, isPrivate = false }) {
+  const check = await githubApiRequest('GET', `/repos/${owner}/${repo}`, token);
+  if (check.status === 200) {
+    return { ok: true, existed: true, fullName: check.json && check.json.full_name };
+  }
+  if (check.status === 401) {
+    return { ok: false, error: 'توکن گیت‌هاب نامعتبر یا منقضی است (HTTP 401).' };
+  }
+  if (check.status === 404) {
+    const create = await githubApiRequest('POST', '/user/repos', token, {
+      name: repo,
+      description: 'VortexX Pro — High-Speed Windows Control Panel',
+      private: Boolean(isPrivate),
+      auto_init: false,
+    });
+    if (create.status === 201) {
+      return { ok: true, existed: false, created: true, fullName: create.json && create.json.full_name };
+    }
+    return {
+      ok: false,
+      error: (create.json && create.json.message) || `Could not auto-create repo (HTTP ${create.status}). Ensure your Token has "repo" permission.`,
+    };
+  }
+  return {
+    ok: false,
+    error: (check.json && check.json.message) || `GitHub API check failed (HTTP ${check.status})`,
+  };
+}
+
+function runGit(args, { username = '', password = '', inherit = true } = {}) {
+  const env = { ...process.env };
+  let askpassDir = null;
+  const fullArgs = ['-c', 'http.postBuffer=524288000'];
+  if (username && password) {
+    fullArgs.push('-c', 'credential.helper=');
   }
   fullArgs.push(...args);
-  return execFileSync('git', fullArgs, {
-    cwd: ROOT_DIR,
-    stdio: inherit ? 'inherit' : 'pipe',
-    encoding: 'utf8',
-  });
+
+  try {
+    if (username && password) {
+      // Secure ephemeral GIT_ASKPASS helper — token NEVER appears in CLI args, logs, or .git/config!
+      askpassDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vx-askpass-'));
+      const helperPath = path.join(askpassDir, process.platform === 'win32' ? 'askpass.cmd' : 'askpass.sh');
+      if (process.platform === 'win32') {
+        const script = [
+          '@echo off',
+          'set "PROMPT=%~1"',
+          'echo %PROMPT% | findstr /I "Username" >nul',
+          'if not errorlevel 1 (echo %VX_GIT_USER%) else (echo %VX_GIT_PASS%)',
+          '',
+        ].join('\r\n');
+        fs.writeFileSync(helperPath, script, 'ascii');
+      } else {
+        fs.writeFileSync(helperPath, '#!/bin/sh\ncase "$1" in *Username*) echo "$VX_GIT_USER";; *) echo "$VX_GIT_PASS";; esac\n', { mode: 0o700 });
+      }
+      env.GIT_ASKPASS = helperPath;
+      env.GIT_TERMINAL_PROMPT = '0';
+      env.GCM_INTERACTIVE = 'never';
+      env.VX_GIT_USER = username;
+      env.VX_GIT_PASS = password;
+    }
+
+    return execFileSync('git', fullArgs, {
+      cwd: ROOT_DIR,
+      stdio: inherit ? 'inherit' : 'pipe',
+      encoding: 'utf8',
+      env,
+    });
+  } catch (err) {
+    // Sanitize error message so no secret/header ever leaks to console
+    const safeMsg = String(err.message || 'Git command failed').replace(/AUTHORIZATION:[^\s"']+/gi, 'AUTHORIZATION:[REDACTED]');
+    throw new Error(safeMsg);
+  } finally {
+    if (askpassDir) {
+      try { fs.rmSync(askpassDir, { recursive: true, force: true }); } catch {}
+    }
+  }
 }
 
 async function runGitHubPublisher() {
@@ -240,7 +307,7 @@ async function runGitHubPublisher() {
 
     let ghUser = '';
     let ghToken = '';
-    let extraHeader = null;
+    let gitAuthPass = '';
 
     if (authChoice === '1') {
       ghUser = await ask('GitHub Username (e.g. MrYousefian)');
@@ -249,16 +316,13 @@ async function runGitHubPublisher() {
         console.error('  \x1b[91m[ABORT]\x1b[0m Both GitHub Username and Token are required.');
         return { ok: false };
       }
-      // Ephemeral in-memory Basic Auth header — NEVER written to .git/config!
-      const b64 = Buffer.from(`${ghUser}:${ghToken}`, 'utf8').toString('base64');
-      extraHeader = `AUTHORIZATION: basic ${b64}`;
+      gitAuthPass = ghToken;
     } else {
       ghUser = await ask('GitHub Username (e.g. MrYousefian)');
       console.log('  \x1b[90mNote: GitHub requires Browser Sign-In or Token in Git Credential Manager (plain passwords were retired by GitHub).\x1b[0m');
       const optPass = await ask('Password / Token (leave empty to sign in via browser popup)', '');
       if (ghUser && optPass) {
-        const b64 = Buffer.from(`${ghUser}:${optPass}`, 'utf8').toString('base64');
-        extraHeader = `AUTHORIZATION: basic ${b64}`;
+        gitAuthPass = optPass;
       }
     }
 
@@ -288,6 +352,27 @@ async function runGitHubPublisher() {
       return { ok: false };
     }
     const cleanHttpsUrl = `https://github.com/${parsedRepo.owner}/${parsedRepo.repo}.git`;
+
+    // Auto-create repository on GitHub if it does not exist yet (when Token is provided!)
+    if (ghToken) {
+      console.log(`  \x1b[96m[INFO]\x1b[0m Checking GitHub repository ${parsedRepo.owner}/${parsedRepo.repo}...`);
+      const repoCheck = await ensureGitHubRepoExists({
+        owner: parsedRepo.owner,
+        repo: parsedRepo.repo,
+        token: ghToken,
+        isPrivate: false,
+      });
+      if (!repoCheck.ok) {
+        console.error(`  \x1b[91m[ERROR]\x1b[0m ${repoCheck.error}`);
+        console.log('  \x1b[93m[TIP]\x1b[0m   Make sure your token has "repo" scope (classic) or Administration+Contents Read/Write (fine-grained), OR create the empty repo manually at https://github.com/new');
+        return { ok: false, error: repoCheck.error };
+      }
+      if (repoCheck.created) {
+        console.log(`  \x1b[92m[OK]\x1b[0m   Automatically created new GitHub repo: https://github.com/${parsedRepo.owner}/${parsedRepo.repo}`);
+      } else {
+        console.log(`  \x1b[92m[OK]\x1b[0m   Repository found on GitHub.`);
+      }
+    }
 
     // Step 3: GitHub Pages + Custom Domain
     console.log('');
@@ -336,7 +421,7 @@ async function runGitHubPublisher() {
     // Step 5: Push to GitHub
     console.log('');
     console.log(`  \x1b[93m[5/5] Pushing to ${cleanHttpsUrl} (branch: main)...\x1b[0m`);
-    runGit(['push', '-u', 'origin', 'main'], { extraHeader });
+    runGit(['push', '-u', 'origin', 'main'], { username: ghUser, password: gitAuthPass });
 
     console.log('');
     console.log('\x1b[92m  ╔══════════════════════════════════════════════════════════════════╗');
@@ -399,5 +484,6 @@ module.exports = {
   buildGitHubPagesBundle,
   sanitizeCustomDomain,
   configureGitHubPagesApi,
+  ensureGitHubRepoExists,
   runGitHubPublisher,
 };
